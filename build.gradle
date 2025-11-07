@@ -1,0 +1,35 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.2.0' apply false // если не используете Spring
+}
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+dependencies {
+    testImplementation 'com.codeborne:selenide:7.2.1'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.0'
+}
+
+test {
+    useJUnitPlatform()
+
+    // Явно указываем системные свойства
+    systemProperties = [
+            'selenide.browser': 'firefox',
+            'selenide.headless': 'true'
+    ]
+
+    // Добавляем для лучшей совместимости
+    testLogging {
+        events "passed", "skipped", "failed"
+        exceptionFormat "full"
+    }
+}
